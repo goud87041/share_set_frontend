@@ -38,7 +38,22 @@ The **backend is 100% complete** (all 10 phases done) — 12 REST modules, 13 da
 
 ---
 
-## Phase 1 — Project Scaffolding & Design System Foundation
+## Phase Progress Status
+
+- [x] **Phase 1 — Project Scaffolding & Design System Foundation** *(Completed)*
+- [x] **Phase 2 — API Client, Auth Store & Authentication Screens** *(Completed)*
+- [ ] **Phase 3 — Dashboard, Profile & Space Management** *(Pending)*
+- [ ] **Phase 4 — Offer Publishing & Smart Search** *(Pending)*
+- [ ] **Phase 5 — Seeker Requests & Booking Lifecycle** *(Pending)*
+- [ ] **Phase 6 — Meetup Negotiation & Contact Release** *(Pending)*
+- [ ] **Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking** *(Pending)*
+- [ ] **Phase 8 — Payments (UPI Intent, Collect, QR)** *(Pending)*
+- [ ] **Phase 9 — Reviews, Notifications & Reports** *(Pending)*
+- [ ] **Phase 10 — Polish, Responsive Design, Performance & SEO** *(Pending)*
+
+---
+
+## [x] Phase 1 — Project Scaffolding & Design System Foundation
 
 ### Overview
 Bootstrap the Next.js project, configure the development toolchain, and establish the complete design system (tokens, typography, color palette, spacing, component primitives).
@@ -161,7 +176,7 @@ Bootstrap the Next.js project, configure the development toolchain, and establis
 
 ---
 
-## Phase 2 — API Client, Auth Store & Authentication Screens
+## [x] Phase 2 — API Client, Auth Store & Authentication Screens
 
 ### Overview
 Set up the Axios HTTP client with automatic token refresh, Zustand auth store, and build the complete authentication flow (Email OTP, Google OAuth).
@@ -239,7 +254,7 @@ Set up the Axios HTTP client with automatic token refresh, Zustand auth store, a
 
 ---
 
-## Phase 3 — Dashboard, Profile & Space Management
+## [ ] Phase 3 — Dashboard, Profile & Space Management
 
 ### Overview
 Build the main dashboard, user profile management (with DPDP compliance), and the vehicle/space registration CRUD system.
@@ -311,7 +326,7 @@ Build the main dashboard, user profile management (with DPDP compliance), and th
 
 ---
 
-## Phase 4 — Offer Publishing & Smart Search
+## [ ] Phase 4 — Offer Publishing & Smart Search
 
 ### Overview
 Build the offer creation flow with map-based origin/destination selection, and the smart two-phase search with scored results.
@@ -391,7 +406,7 @@ Build the offer creation flow with map-based origin/destination selection, and t
 
 ---
 
-## Phase 5 — Seeker Requests & Booking Lifecycle
+## [ ] Phase 5 — Seeker Requests & Booking Lifecycle
 
 ### Overview
 Build seeker standing demand requests and the complete booking lifecycle UI (create → accept/decline → pay → meetup → start → complete).
@@ -462,7 +477,7 @@ Build seeker standing demand requests and the complete booking lifecycle UI (cre
 
 ---
 
-## Phase 6 — Meetup Negotiation & Contact Release
+## [ ] Phase 6 — Meetup Negotiation & Contact Release
 
 ### Overview
 Build the meetup proposal flow where provider and seeker negotiate the exact pickup point, and upon agreement, contact details (phone numbers) are released.
@@ -505,7 +520,7 @@ Build the meetup proposal flow where provider and seeker negotiate the exact pic
 
 ---
 
-## Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking
+## [ ] Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking
 
 ### Overview
 Implement Socket.IO client, booking-scoped real-time chat, typing indicators, status change listeners, and live GPS tracking for in-progress trips.
@@ -585,7 +600,7 @@ Implement Socket.IO client, booking-scoped real-time chat, typing indicators, st
 
 ---
 
-## Phase 8 — Payments (UPI Intent, Collect, QR)
+## [ ] Phase 8 — Payments (UPI Intent, Collect, QR)
 
 ### Overview
 Integrate Razorpay payment flows — UPI Intent (deep-link to GPay/PhonePe/Paytm), UPI Collect (VPA push), and UPI QR code rendering.
@@ -638,7 +653,7 @@ Integrate Razorpay payment flows — UPI Intent (deep-link to GPay/PhonePe/Paytm
 
 ---
 
-## Phase 9 — Reviews, Notifications & Reports
+## [ ] Phase 9 — Reviews, Notifications & Reports
 
 ### Overview
 Build post-trip review submission, notification inbox with real-time updates, and abuse reporting.
@@ -709,7 +724,7 @@ Build post-trip review submission, notification inbox with real-time updates, an
 
 ---
 
-## Phase 10 — Polish, Responsive Design, Performance & SEO
+## [ ] Phase 10 — Polish, Responsive Design, Performance & SEO
 
 ### Overview
 Final polish pass — responsive design audit, performance optimizations, SEO metadata, PWA configuration, error boundaries, and deployment preparation.
@@ -804,7 +819,7 @@ npm run lint
 ```
 
 ### Manual Verification
-- [ ] Auth flow: Email OTP → verify → dashboard → logout → re-login
+- [x] Auth flow: Email OTP → verify → dashboard → logout → re-login
 - [ ] Google OAuth flow: redirect → callback → auto-login
 - [ ] Space CRUD: create → list → edit → delete
 - [ ] Offer publish: select space → set route → set price → publish → appears in search
@@ -823,19 +838,19 @@ npm run lint
 
 ## File Summary (New Files by Phase)
 
-| Phase | Files | Description |
-|:---:|:---:|---|
-| 1 | ~20 | Project scaffold, design system, layout, UI primitives |
-| 2 | ~8 | API client, auth store, login/verify screens, middleware |
-| 3 | ~8 | Dashboard, profile, settings, spaces CRUD |
-| 4 | ~5 | Offer creation, smart search, map components |
-| 5 | ~6 | Requests, booking list, booking detail, state machine UI |
-| 6 | ~4 | Meetup negotiation, contact release banner |
-| 7 | ~8 | Socket client, chat, live tracking, geolocation, notifications store |
-| 8 | ~6 | Payment flows (Intent, Collect, QR), success screen |
-| 9 | ~8 | Reviews, notification inbox, reports |
-| 10 | ~6 | Error boundaries, SEO, 404, responsive polish |
-| **Total** | **~79** | Complete production frontend |
+| Phase | Files | Description | Status |
+|:---:|:---:|---|:---:|
+| 1 | ~20 | Project scaffold, design system, layout, UI primitives | [x] Completed |
+| 2 | ~8 | API client, auth store, login/verify screens, middleware | [x] Completed |
+| 3 | ~8 | Dashboard, profile, settings, spaces CRUD | [ ] Pending |
+| 4 | ~5 | Offer creation, smart search, map components | [ ] Pending |
+| 5 | ~6 | Requests, booking list, booking detail, state machine UI | [ ] Pending |
+| 6 | ~4 | Meetup negotiation, contact release banner | [ ] Pending |
+| 7 | ~8 | Socket client, chat, live tracking, geolocation, notifications store | [ ] Pending |
+| 8 | ~6 | Payment flows (Intent, Collect, QR), success screen | [ ] Pending |
+| 9 | ~8 | Reviews, notification inbox, reports | [ ] Pending |
+| 10 | ~6 | Error boundaries, SEO, 404, responsive polish | [ ] Pending |
+| **Total** | **~79** | Complete production frontend | **2/10 Done** |
 
 > [!IMPORTANT]
 > This plan assumes the backend API is running locally at `http://localhost:3000`. The frontend will be developed at `http://localhost:3001` (Next.js default when port 3000 is occupied).
