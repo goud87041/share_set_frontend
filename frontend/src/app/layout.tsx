@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Outfit } from 'next/font/google';
 import './globals.css';
 
@@ -16,8 +16,14 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: 'Set Share — Peer-to-Peer Travel & Space Sharing',
-  description: 'Smart ride & space sharing platform connecting providers and seekers with real-time GPS tracking and instant UPI payments.',
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+  description:
+    'Smart ride & space sharing platform connecting providers and seekers with real-time GPS tracking and instant UPI payments.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
   themeColor: '#0A0E1A',
 };
 
