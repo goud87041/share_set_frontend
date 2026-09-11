@@ -1,0 +1,104 @@
+.stickyWrapper {
+  position: sticky;
+  top: 70px;
+  z-index: 40;
+  padding: var(--space-4) var(--space-8);
+  max-width: 1200px;
+  margin: -36px auto var(--space-8) auto;
+}
+
+.dockCard {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-6);
+  box-shadow: 0 16px 40px rgba(4, 56, 115, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-navy);
+  margin-bottom: 2px;
+}
+
+.fieldInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  transition: all var(--transition-fast);
+}
+
+.fieldInputWrapper:focus-within {
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(79, 156, 249, 0.15);
+}
+
+.fieldInput {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  width: 100%;
+  font-weight: 500;
+}
+
+.fieldInput::placeholder {
+  color: var(--text-muted);
+}
+
+.divider {
+  width: 1px;
+  height: 40px;
+  background: #E2E8F0;
+}
+
+.actionButton {
+  min-width: 180px;
+}
+
+@media (max-width: 900px) {
+  .stickyWrapper {
+    margin: var(--space-4) auto;
+    position: relative;
+    top: 0;
+    padding: 0 var(--space-4);
+  }
+  .dockCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .inputGroup {
+    flex-direction: column;
+  }
+  .divider {
+    display: none;
+  }
+}

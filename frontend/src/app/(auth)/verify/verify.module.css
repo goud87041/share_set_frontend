@@ -1,4 +1,4 @@
-/* ─── Verify Page Styles ────────────────────────── */
+/* ─── Verify Page Styles (Whitespace SaaS Theme) ────────────────────────── */
 
 .container {
   display: flex;
@@ -10,14 +10,12 @@
 
 .card {
   width: 100%;
-  max-width: 460px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  max-width: 480px;
+  background: #FFFFFF;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: var(--space-8) var(--space-6);
-  box-shadow: var(--shadow-xl);
+  padding: var(--space-8);
+  box-shadow: 0 20px 48px rgba(4, 56, 115, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
   position: relative;
 }
 
@@ -30,17 +28,18 @@
   padding: var(--space-2) var(--space-3);
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   border-radius: var(--radius-sm);
-  transition: color var(--transition-fast), background var(--transition-fast);
+  transition: all var(--transition-fast);
   margin-bottom: var(--space-4);
 }
 
 .backButton:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-navy);
+  background: #F1F5F9;
 }
 
 /* ─── OTP Section ───────────────────────────────── */
@@ -67,27 +66,27 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  background: var(--color-primary-muted);
-  color: var(--color-primary);
+  background: #EBF3FE;
+  color: var(--color-navy);
   margin-bottom: var(--space-2);
 }
 
 .title {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--text-primary);
+  font-weight: 800;
+  color: var(--color-navy);
 }
 
 .subtitle {
   font-size: var(--text-sm);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .identifier {
-  color: var(--text-primary);
-  font-weight: 600;
+  color: var(--color-navy);
+  font-weight: 700;
 }
 
 /* ─── OTP Grid ──────────────────────────────────── */
@@ -100,35 +99,34 @@
 
 .otpInput {
   width: 52px;
-  height: 60px;
+  height: 62px;
   text-align: center;
   font-size: var(--text-2xl);
   font-weight: 700;
   font-family: var(--font-heading);
-  color: var(--text-primary);
-  background: var(--bg-input);
-  border: 2px solid var(--border-subtle);
+  color: var(--color-navy);
+  background: #FFFFFF;
+  border: 2px solid var(--border-normal);
   border-radius: var(--radius-md);
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
-              background var(--transition-fast);
+  transition: all var(--transition-fast);
   caret-color: var(--color-primary);
 }
 
 .otpInput:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-muted);
-  background: rgba(59, 130, 246, 0.05);
+  box-shadow: 0 0 0 4px rgba(79, 156, 249, 0.18);
+  background: #FFFFFF;
 }
 
 .otpFilled {
-  border-color: var(--color-primary);
-  background: rgba(59, 130, 246, 0.08);
+  border-color: var(--color-navy);
+  background: #F8FAFC;
 }
 
 .otpError {
   border-color: var(--color-error) !important;
-  box-shadow: none !important;
+  box-shadow: 0 0 0 3px var(--color-error-muted) !important;
 }
 
 /* ─── Error Message ─────────────────────────────── */
@@ -138,7 +136,8 @@
   color: var(--color-error);
   text-align: center;
   padding: var(--space-2) var(--space-4);
-  background: var(--color-error-muted);
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
   border-radius: var(--radius-sm);
   width: 100%;
 }
@@ -150,14 +149,14 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-sm);
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid var(--border-subtle);
-  border-top-color: var(--color-primary);
+  border: 2px solid var(--border-normal);
+  border-top-color: var(--color-navy);
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }
@@ -178,8 +177,8 @@
 }
 
 .timer {
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 700;
+  color: var(--color-navy);
   font-variant-numeric: tabular-nums;
 }
 
@@ -188,19 +187,19 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  background: none;
+  background: #FFFFFF;
   border: 1px solid var(--border-normal);
-  color: var(--color-primary);
+  color: var(--color-navy);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   border-radius: var(--radius-md);
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .resendButton:hover:not(:disabled) {
-  background: var(--color-primary-muted);
-  border-color: var(--color-primary);
+  background: #F8FAFC;
+  border-color: var(--color-navy);
 }
 
 .resendButton:disabled {
@@ -229,26 +228,26 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  background: var(--color-success-muted);
-  color: var(--color-success);
+  background: #ECFDF5;
+  color: #047857;
 }
 
 .successTitle {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--color-success);
+  font-weight: 800;
+  color: #047857;
 }
 
 .successText {
   font-size: var(--text-sm);
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .successBar {
   width: 200px;
   height: 4px;
-  background: var(--bg-surface);
+  background: #E2E8F0;
   border-radius: var(--radius-full);
   overflow: hidden;
   margin-top: var(--space-2);
@@ -256,7 +255,7 @@
 
 .successBarFill {
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--color-navy);
   border-radius: var(--radius-full);
 }
 
@@ -270,7 +269,7 @@
 
   .otpInput {
     width: 44px;
-    height: 52px;
+    height: 54px;
     font-size: var(--text-xl);
   }
 

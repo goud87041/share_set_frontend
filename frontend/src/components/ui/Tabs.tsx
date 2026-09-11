@@ -9,6 +9,7 @@ export interface TabItem {
   label: string;
   icon?: React.ReactNode;
   count?: number;
+  badge?: number | string;
 }
 
 export interface TabsProps {
@@ -30,6 +31,8 @@ export const Tabs: React.FC<TabsProps> = ({
     <div className={`${styles.tabContainer} ${styles[variant]} ${className}`} role="tablist">
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
+        const badgeContent = tab.badge !== undefined ? tab.badge : tab.count;
+
         return (
           <button
             key={tab.id}
@@ -40,17 +43,19 @@ export const Tabs: React.FC<TabsProps> = ({
           >
             {tab.icon && <span>{tab.icon}</span>}
             <span>{tab.label}</span>
-            {tab.count !== undefined && (
+            {badgeContent !== undefined && (
               <span
                 style={{
                   fontSize: '11px',
-                  padding: '2px 6px',
+                  fontWeight: 700,
+                  padding: '2px 8px',
                   borderRadius: '9999px',
-                  background: isActive ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.08)',
+                  background: isActive ? 'var(--color-navy)' : '#E2E8F0',
+                  color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
                   marginLeft: '4px',
                 }}
               >
-                {tab.count}
+                {badgeContent}
               </span>
             )}
             {isActive && variant === 'underline' && (

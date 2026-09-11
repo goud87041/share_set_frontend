@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   height: 64px;
-  background: rgba(10, 14, 26, 0.92);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border-subtle);
@@ -13,6 +13,7 @@
   justify-content: space-around;
   padding: 0 var(--space-2);
   z-index: var(--z-header);
+  box-shadow: 0 -4px 20px rgba(4, 56, 115, 0.08);
 }
 
 .navItem {
@@ -22,7 +23,7 @@
   justify-content: center;
   gap: 3px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-decoration: none;
   flex: 1;
@@ -32,7 +33,7 @@
 }
 
 .active {
-  color: var(--color-primary);
+  color: var(--color-navy);
   font-weight: 700;
 }
 
@@ -40,14 +41,14 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
-  background: var(--gradient-brand);
+  background: var(--color-navy);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-glow-blue);
+  box-shadow: 0 4px 14px rgba(4, 56, 115, 0.35);
   margin-top: -16px;
-  border: 3px solid var(--bg-primary);
+  border: 3px solid #FFFFFF;
   transition: transform var(--transition-fast);
 }
 

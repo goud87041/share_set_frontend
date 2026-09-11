@@ -34,7 +34,7 @@
 }
 
 .underline .activeTab {
-  color: var(--color-primary);
+  color: var(--color-navy);
 }
 
 .underlineIndicator {
@@ -42,8 +42,8 @@
   bottom: -1px;
   left: 0;
   right: 0;
-  height: 2px;
-  background: var(--gradient-primary);
+  height: 2.5px;
+  background: var(--color-primary);
   border-radius: var(--radius-full);
 }
 
@@ -62,15 +62,15 @@
 }
 
 .pill .activeTab {
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: #FFFFFF;
   border-color: transparent;
-  box-shadow: var(--shadow-glow-blue);
+  box-shadow: 0 4px 12px rgba(79, 156, 249, 0.3);
 }
 
 /* Segmented variant */
 .segmented {
-  background: rgba(15, 23, 42, 0.8);
+  background: #F1F5F9;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 4px;
@@ -85,7 +85,7 @@
 }
 
 .segmented .activeTab {
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
+  background: #FFFFFF;
+  color: var(--color-navy);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }

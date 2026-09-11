@@ -1,8 +1,6 @@
 .card {
   position: relative;
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   color: var(--text-primary);
@@ -16,14 +14,15 @@
 }
 
 .elevated {
-  background: var(--gradient-card);
-  border-color: var(--border-normal);
-  box-shadow: var(--shadow-lg);
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-md);
 }
 
 .outlined {
   background: transparent;
   border-color: var(--border-normal);
+  box-shadow: none;
 }
 
 .interactive {
@@ -31,10 +30,10 @@
 }
 
 .interactive:hover {
-  transform: translateY(-3px);
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: var(--shadow-xl), var(--shadow-glow-blue);
-  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  border-color: rgba(79, 156, 249, 0.4);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(79, 156, 249, 0.15);
+  background: var(--bg-card);
 }
 
 /* Padding presets */

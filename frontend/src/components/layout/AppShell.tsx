@@ -14,22 +14,29 @@ export interface AppShellProps {
     email: string;
     avatarUrl?: string;
   } | null;
+  hideSidebar?: boolean;
 }
 
-export const AppShell: React.FC<AppShellProps> = ({ children, user }) => {
+export const AppShell: React.FC<AppShellProps> = ({
+  children,
+  user,
+  hideSidebar = false,
+}) => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   return (
     <div className={styles.shell}>
       <Header
-        onToggleSidebar={() => setIsSidebarCollapsed((prev) => !prev)}
+        onToggleSidebar={hideSidebar ? undefined : () => setIsSidebarCollapsed((prev) => !prev)}
         user={user}
       />
       <div className={styles.body}>
-        <Sidebar isCollapsed={isSidebarCollapsed} />
-        <main className={styles.mainContent}>{children}</main>
+        {!hideSidebar && <Sidebar isCollapsed={isSidebarCollapsed} />}
+        <main className={hideSidebar ? styles.fullBleedContent : styles.mainContent}>
+          {children}
+        </main>
       </div>
-      <BottomNav />
+      {!hideSidebar && <BottomNav />}
       <ToastContainer />
     </div>
   );

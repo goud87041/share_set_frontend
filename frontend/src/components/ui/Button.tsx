@@ -4,7 +4,7 @@ import React, { forwardRef, ButtonHTMLAttributes } from 'react';
 import styles from './Button.module.css';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'accent' | 'navy' | 'outline';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   iconOnly?: boolean;

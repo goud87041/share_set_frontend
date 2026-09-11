@@ -21,43 +21,43 @@
 }
 
 .pulse .dot {
-  box-shadow: 0 0 8px currentColor;
+  box-shadow: 0 0 6px currentColor;
   animation: pulseGlow 1.8s infinite ease-in-out;
 }
 
 /* Status variants */
 .active {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60A5FA;
-  border-color: rgba(59, 130, 246, 0.3);
+  background: #EBF3FE;
+  color: #1E60D5;
+  border-color: #BFDBFE;
 }
 
 .pending {
-  background: rgba(245, 158, 11, 0.15);
-  color: #FBBF24;
-  border-color: rgba(245, 158, 11, 0.3);
+  background: #FEF3C7;
+  color: #B45309;
+  border-color: #FDE68A;
 }
 
 .completed {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34D399;
-  border-color: rgba(16, 185, 129, 0.3);
+  background: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
 }
 
 .cancelled {
-  background: rgba(239, 68, 68, 0.15);
-  color: #F87171;
-  border-color: rgba(239, 68, 68, 0.3);
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-color: #FECACA;
 }
 
 .paid {
-  background: rgba(139, 92, 246, 0.15);
-  color: #A78BFA;
-  border-color: rgba(139, 92, 246, 0.3);
+  background: #EEF2FF;
+  color: #4338CA;
+  border-color: #C7D2FE;
 }
 
 .neutral {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-secondary);
-  border-color: var(--border-subtle);
+  background: #F1F5F9;
+  color: #475569;
+  border-color: #E2E8F0;
 }
