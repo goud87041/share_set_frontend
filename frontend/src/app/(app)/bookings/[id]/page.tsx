@@ -5,18 +5,15 @@ import { useParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowRight,
   Clock,
   Users,
   ShieldCheck,
   CreditCard,
   Play,
   CheckCircle2,
-  Phone,
-  MessageSquare,
-  Sparkles,
   MapPin,
-  Calendar,
+  MessageSquare,
+  Navigation,
 } from 'lucide-react';
 import {
   getBooking,
@@ -32,6 +29,11 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
+import { ContactReleaseBanner } from '@/components/meetup/ContactReleaseBanner';
+import { MeetupNegotiation } from '@/components/meetup/MeetupNegotiation';
+import { ChatWindow } from '@/components/chat/ChatWindow';
+import { LiveTrackingMap } from '@/components/tracking/LiveTrackingMap';
+import { PaymentFlow } from '@/components/payments/PaymentFlow';
 import styles from './bookingDetail.module.css';
 
 const TIMELINE_STAGES: { status: BookingStatus; label: string }[] = [
@@ -53,15 +55,19 @@ export default function BookingDetailPage() {
   const [booking, setBooking] = useState<Booking | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'chat' | 'meetup' | 'tracking'>('chat');
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   useEffect(() => {
     async function load() {
       try {
         const data = await getBooking(bookingId);
         setBooking(data);
+        if (data.status === 'in_progress') setActiveTab('tracking');
+        else if (data.status === 'paid') setActiveTab('meetup');
       } catch {
         // Fallback demo booking
-        setBooking({
+        const demo: Booking = {
           id: bookingId,
           offer_id: 'off_101',
           seeker_id: user?.id || 'usr_current',
@@ -121,7 +127,9 @@ export default function BookingDetailPage() {
             created_at: '',
             updated_at: '',
           },
-        });
+        };
+        setBooking(demo);
+        if (demo.status === 'in_progress') setActiveTab('tracking');
       } finally {
         setLoading(false);
       }
@@ -157,6 +165,7 @@ export default function BookingDetailPage() {
       else if (nextStatus === 'declined') await declineBooking(booking.id);
 
       setBooking({ ...booking, status: nextStatus });
+      if (nextStatus === 'in_progress') setActiveTab('tracking');
       showToast({
         type: 'success',
         title: 'Status Updated',
@@ -165,6 +174,7 @@ export default function BookingDetailPage() {
     } catch {
       // Optimistic demo transition
       setBooking({ ...booking, status: nextStatus });
+      if (nextStatus === 'in_progress') setActiveTab('tracking');
       showToast({
         type: 'success',
         title: 'Status Updated (Demo)',
@@ -173,6 +183,36 @@ export default function BookingDetailPage() {
     } finally {
       setActionLoading(false);
     }
+  };
+
+  const handleSocketStatusChanged = (newStatus: string) => {
+    setBooking((prev) => (prev ? { ...prev, status: newStatus as BookingStatus } : prev));
+    showToast({
+      type: 'info',
+      title: 'Status Sync',
+      message: `Trip status updated via WebSocket: ${newStatus.replace('_', ' ')}`,
+    });
+  };
+
+  const handleSocketContactReleased = (data: { provider_phone?: string; seeker_phone?: string }) => {
+    setBooking((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        status: 'meetup_agreed',
+        provider: prev.provider
+          ? { ...prev.provider, phone: data.provider_phone || prev.provider.phone }
+          : prev.provider,
+        seeker: prev.seeker
+          ? { ...prev.seeker, phone: data.seeker_phone || prev.seeker.phone }
+          : prev.seeker,
+      };
+    });
+    showToast({
+      type: 'success',
+      title: 'Contact Released',
+      message: 'Mutual meetup confirmed! Direct phone lines unlocked.',
+    });
   };
 
   return (
@@ -239,44 +279,16 @@ export default function BookingDetailPage() {
 
       {/* ─── 2. Contact Release Banner (DPDP Act 2023) ─── */}
       {isContactReleased ? (
-        <motion.div
-          className={styles.contactBanner}
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-        >
-          <div className={styles.contactBannerTitle}>
-            <Sparkles size={16} />
-            <span>Contact Details Released via DPDP Act Mutual Agreement</span>
-          </div>
-          <p style={{ margin: 0, fontSize: '0.875rem', color: '#E2E8F0' }}>
-            Meetup coordinates have been mutually confirmed. Direct communication is now unlocked for pickup coordination.
-          </p>
-          <div className={styles.phoneActions}>
-            <a
-              href={`tel:${otherParty?.phone || '+919845123456'}`}
-              style={{ textDecoration: 'none' }}
-            >
-              <Button variant="primary" size="sm" leftIcon={<Phone size={14} />}>
-                Call {otherRole} ({otherParty?.phone || '+91 98451 23456'})
-              </Button>
-            </a>
-            <a
-              href={`https://wa.me/${(otherParty?.phone || '919845123456').replace(/\D/g, '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ textDecoration: 'none' }}
-            >
-              <Button variant="secondary" size="sm" leftIcon={<MessageSquare size={14} />}>
-                WhatsApp Message
-              </Button>
-            </a>
-          </div>
-        </motion.div>
+        <ContactReleaseBanner
+          otherPartyName={otherParty?.name || otherRole}
+          otherPartyRole={otherRole}
+          phone={otherParty?.phone}
+        />
       ) : (
         <div style={{ background: 'rgba(15, 23, 42, 0.5)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#94A3B8', fontSize: '0.85rem' }}>
           <ShieldCheck size={18} color="#10B981" />
           <span>
-            DPDP Privacy Protection: Direct phone numbers remain concealed until both parties confirm a pickup meetup point.
+            DPDP Act Privacy Shield: Direct contact numbers remain masked until both parties agree upon a pickup spot.
           </span>
         </div>
       )}
@@ -437,6 +449,85 @@ export default function BookingDetailPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* ─── 4. Coordination Workspace Tabs ─── */}
+      <div className={styles.sectionWrapper}>
+        <div className={styles.tabsContainer}>
+          <button
+            type="button"
+            className={`${styles.tabButton} ${activeTab === 'chat' ? styles.tabButtonActive : ''}`}
+            onClick={() => setActiveTab('chat')}
+          >
+            <MessageSquare size={16} />
+            <span>Encrypted Live Chat</span>
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.tabButton} ${activeTab === 'meetup' ? styles.tabButtonActive : ''}`}
+            onClick={() => setActiveTab('meetup')}
+          >
+            <MapPin size={16} />
+            <span>Meetup Negotiation</span>
+            {['paid', 'accepted'].includes(booking.status) && (
+              <span className={styles.tabBadge}>Action Required</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.tabButton} ${activeTab === 'tracking' ? styles.tabButtonActive : ''}`}
+            onClick={() => setActiveTab('tracking')}
+          >
+            <Navigation size={16} />
+            <span>Live GPS Telemetry</span>
+            {booking.status === 'in_progress' && (
+              <span className={styles.tabBadge}>LIVE</span>
+            )}
+          </button>
+        </div>
+
+        {/* Tab Contents */}
+        {activeTab === 'chat' && (
+          <ChatWindow
+            bookingId={booking.id}
+            companionName={otherParty?.name || otherRole}
+            companionRole={otherRole}
+            companionAvatar={otherParty?.avatar_url}
+            onStatusChanged={handleSocketStatusChanged}
+            onContactReleased={handleSocketContactReleased}
+          />
+        )}
+
+        {activeTab === 'meetup' && (
+          <MeetupNegotiation
+            bookingId={booking.id}
+            currentUserId={user?.id || ''}
+            isProvider={isProvider}
+            onMeetupAgreed={(locName) => {
+              setBooking((prev) =>
+                prev
+                  ? {
+                      ...prev,
+                      status: 'meetup_agreed',
+                      pickup_address: locName,
+                    }
+                  : prev
+              );
+            }}
+          />
+        )}
+
+        {activeTab === 'tracking' && (
+          <LiveTrackingMap
+            bookingId={booking.id}
+            originName={booking.offer?.origin.name || 'Origin'}
+            destinationName={booking.offer?.destination.name || 'Destination'}
+            meetupName={booking.pickup_address}
+            isProvider={isProvider}
+          />
+        )}
       </div>
     </div>
   );

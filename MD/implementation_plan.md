@@ -45,8 +45,8 @@ The **backend is 100% complete** (all 10 phases done) — 12 REST modules, 13 da
 - [x] **Phase 3 — Dashboard, Profile & Space Management** *(Completed)*
 - [x] **Phase 4 — Offer Publishing & Smart Search** *(Completed)*
 - [x] **Phase 5 — Seeker Requests & Booking Lifecycle** *(Completed)*
-- [ ] **Phase 6 — Meetup Negotiation & Contact Release** *(Pending)*
-- [ ] **Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking** *(Pending)*
+- [x] **Phase 6 — Meetup Negotiation & Contact Release** *(Completed)*
+- [x] **Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking** *(Completed)*
 - [ ] **Phase 8 — Payments (UPI Intent, Collect, QR)** *(Pending)*
 - [ ] **Phase 9 — Reviews, Notifications & Reports** *(Pending)*
 - [ ] **Phase 10 — Polish, Responsive Design, Performance & SEO** *(Pending)*
@@ -477,7 +477,7 @@ Build seeker standing demand requests and the complete booking lifecycle UI (cre
 
 ---
 
-## [ ] Phase 6 — Meetup Negotiation & Contact Release
+## [x] Phase 6 — Meetup Negotiation & Contact Release
 
 ### Overview
 Build the meetup proposal flow where provider and seeker negotiate the exact pickup point, and upon agreement, contact details (phone numbers) are released.
@@ -520,7 +520,7 @@ Build the meetup proposal flow where provider and seeker negotiate the exact pic
 
 ---
 
-## [ ] Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking
+## [x] Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking
 
 ### Overview
 Implement Socket.IO client, booking-scoped real-time chat, typing indicators, status change listeners, and live GPS tracking for in-progress trips.
