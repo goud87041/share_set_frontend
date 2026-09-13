@@ -11,7 +11,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Anchor,
   Box,
   Check,
 } from 'lucide-react';

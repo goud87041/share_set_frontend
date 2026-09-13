@@ -2,14 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Save,
   Trash2,
-  Car,
-  AlertCircle,
-  CheckCircle2,
 } from 'lucide-react';
 import { getSpace, updateSpace, deleteSpace, Space, CapacityUnit } from '@/lib/api/spaces.api';
 import { Button } from '@/components/ui/Button';

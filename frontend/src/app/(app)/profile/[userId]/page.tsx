@@ -8,8 +8,6 @@ import {
   ShieldCheck,
   Calendar,
   ArrowLeft,
-  MessageSquare,
-  Car,
   CheckCircle2,
 } from 'lucide-react';
 import { getPublicProfile } from '@/lib/api/users.api';

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Car,
   Plus,
@@ -10,11 +10,9 @@ import {
   List as ListIcon,
   Edit2,
   Trash2,
-  CheckCircle2,
   Package,
   Zap,
   Users,
-  AlertCircle,
 } from 'lucide-react';
 import { getMySpaces, deleteSpace, Space, SpaceType } from '@/lib/api/spaces.api';
 import { Button } from '@/components/ui/Button';

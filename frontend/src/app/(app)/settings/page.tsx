@@ -9,11 +9,7 @@ import {
   Trash2,
   Bell,
   User,
-  Mail,
-  Phone,
   AlertTriangle,
-  Lock,
-  CheckCircle,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { exportData, deleteAccount } from '@/lib/api/users.api';

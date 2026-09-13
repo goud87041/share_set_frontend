@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Camera,
   Save,
-  CheckCircle2,
   ExternalLink,
 } from 'lucide-react';
 import Link from 'next/link';

@@ -1,7 +1,19 @@
 import React from 'react';
 import styles from './Badge.module.css';
 
-export type BadgeVariant = 'active' | 'pending' | 'completed' | 'cancelled' | 'paid' | 'neutral';
+export type BadgeVariant =
+  | 'active'
+  | 'pending'
+  | 'completed'
+  | 'cancelled'
+  | 'paid'
+  | 'neutral'
+  | 'live'
+  | 'success'
+  | 'info'
+  | 'warning'
+  | 'danger'
+  | 'default';
 
 export interface BadgeProps {
   children: React.ReactNode;
