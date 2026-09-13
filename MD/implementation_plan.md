@@ -43,8 +43,8 @@ The **backend is 100% complete** (all 10 phases done) — 12 REST modules, 13 da
 - [x] **Phase 1 — Project Scaffolding & Design System Foundation** *(Completed)*
 - [x] **Phase 2 — API Client, Auth Store & Authentication Screens** *(Completed)*
 - [x] **Phase 3 — Dashboard, Profile & Space Management** *(Completed)*
-- [ ] **Phase 4 — Offer Publishing & Smart Search** *(Pending)*
-- [ ] **Phase 5 — Seeker Requests & Booking Lifecycle** *(Pending)*
+- [x] **Phase 4 — Offer Publishing & Smart Search** *(Completed)*
+- [x] **Phase 5 — Seeker Requests & Booking Lifecycle** *(Completed)*
 - [ ] **Phase 6 — Meetup Negotiation & Contact Release** *(Pending)*
 - [ ] **Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking** *(Pending)*
 - [ ] **Phase 8 — Payments (UPI Intent, Collect, QR)** *(Pending)*
@@ -326,7 +326,7 @@ Build the main dashboard, user profile management (with DPDP compliance), and th
 
 ---
 
-## [ ] Phase 4 — Offer Publishing & Smart Search
+## [x] Phase 4 — Offer Publishing & Smart Search
 
 ### Overview
 Build the offer creation flow with map-based origin/destination selection, and the smart two-phase search with scored results.
@@ -406,7 +406,7 @@ Build the offer creation flow with map-based origin/destination selection, and t
 
 ---
 
-## [ ] Phase 5 — Seeker Requests & Booking Lifecycle
+## [x] Phase 5 — Seeker Requests & Booking Lifecycle
 
 ### Overview
 Build seeker standing demand requests and the complete booking lifecycle UI (create → accept/decline → pay → meetup → start → complete).
@@ -843,14 +843,14 @@ npm run lint
 | 1 | ~20 | Project scaffold, design system, layout, UI primitives | [x] Completed |
 | 2 | ~8 | API client, auth store, login/verify screens, middleware | [x] Completed |
 | 3 | ~8 | Dashboard, profile, settings, spaces CRUD | [x] Completed |
-| 4 | ~5 | Offer creation, smart search, map components | [ ] Pending |
-| 5 | ~6 | Requests, booking list, booking detail, state machine UI | [ ] Pending |
+| 4 | ~5 | Offer creation, smart search, map components | [x] Completed |
+| 5 | ~6 | Requests, booking list, booking detail, state machine UI | [x] Completed |
 | 6 | ~4 | Meetup negotiation, contact release banner | [ ] Pending |
 | 7 | ~8 | Socket client, chat, live tracking, geolocation, notifications store | [ ] Pending |
 | 8 | ~6 | Payment flows (Intent, Collect, QR), success screen | [ ] Pending |
 | 9 | ~8 | Reviews, notification inbox, reports | [ ] Pending |
 | 10 | ~6 | Error boundaries, SEO, 404, responsive polish | [ ] Pending |
-| **Total** | **~79** | Complete production frontend | **3/10 Done** |
+| **Total** | **~79** | Complete production frontend | **5/10 Done** |
 
 > [!IMPORTANT]
 > This plan assumes the backend API is running locally at `http://localhost:3000`. The frontend will be developed at `http://localhost:3001` (Next.js default when port 3000 is occupied).

@@ -1,0 +1,148 @@
+.card {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 16px 36px -12px rgba(59, 130, 246, 0.2);
+}
+
+.topSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.providerInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.providerName {
+  font-weight: 600;
+  color: #F8FAFC;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: #94A3B8;
+  margin-top: 0.15rem;
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.priceValue {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #10B981;
+}
+
+.priceSub {
+  font-size: 0.75rem;
+  color: #64748B;
+}
+
+/* ─── Route Corridor ───────────────────────────────── */
+
+.routeBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(30, 41, 59, 0.4);
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.arrowIcon {
+  color: #3B82F6;
+  flex-shrink: 0;
+}
+
+/* ─── Match Score Bar ──────────────────────────────── */
+
+.scoreSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.scoreHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #94A3B8;
+}
+
+.scoreBadge {
+  color: #60A5FA;
+  font-weight: 700;
+}
+
+.scoreBarTrack {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+
+.scoreSegment {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+/* ─── Meta & Actions ───────────────────────────────── */
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 1rem;
+}
+
+.metaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  color: #94A3B8;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}

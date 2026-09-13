@@ -1,0 +1,150 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 3rem;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* ─── Hero Route Card ──────────────────────────────── */
+
+.heroCard {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl, 24px);
+  padding: 2rem;
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.routeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.routeDisplay {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.priceTag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.priceNumber {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #10B981;
+}
+
+/* ─── Details Grid ─────────────────────────────────── */
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 850px) {
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panelTitle {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.specsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding-bottom: 0.65rem;
+  font-size: 0.875rem;
+}
+
+.specRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.specLabel {
+  color: #94A3B8;
+}
+
+.specValue {
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+/* ─── Score Factor Breakdown ───────────────────────── */
+
+.factorList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.factorItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.factorHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #CBD5E1;
+}
+
+.factorTrack {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.factorFill {
+  height: 100%;
+  border-radius: 3px;
+}
