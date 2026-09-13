@@ -7,14 +7,15 @@ import { Bell, Search, Menu, User, Car, Settings, LogOut } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import { Dropdown, DropdownItem } from '../ui/Dropdown';
 import { Input } from '../ui/Input';
+import { useAuthStore } from '@/stores/authStore';
 import styles from './Header.module.css';
 
 export interface HeaderProps {
   onToggleSidebar?: () => void;
   unreadNotifications?: number;
   user?: {
-    name: string;
-    email: string;
+    name?: string;
+    email?: string;
     avatarUrl?: string;
   } | null;
 }
@@ -22,9 +23,20 @@ export interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   onToggleSidebar,
   unreadNotifications = 2,
-  user = { name: 'Abhishek Goud', email: 'abhishek@example.com' },
+  user: propUser,
 }) => {
   const router = useRouter();
+  const storeUser = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+
+  const currentUser = propUser || (storeUser ? {
+    name: storeUser.name || 'User',
+    email: storeUser.email,
+    avatarUrl: storeUser.avatar_url,
+  } : {
+    name: 'Explorer',
+    email: 'user@example.com',
+  });
 
   const userMenuItems: DropdownItem[] = [
     {
@@ -56,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
       icon: <LogOut size={16} />,
       danger: true,
       onClick: () => {
-        // Logout action placeholder
+        logout();
         router.push('/login');
       },
     },
@@ -103,8 +115,8 @@ export const Header: React.FC<HeaderProps> = ({
           trigger={
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Avatar
-                name={user?.name || 'User'}
-                src={user?.avatarUrl}
+                name={currentUser?.name || 'User'}
+                src={currentUser?.avatarUrl}
                 size="sm"
                 isOnline={true}
                 withGradientBorder={true}
