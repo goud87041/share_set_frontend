@@ -224,7 +224,7 @@ export default function NotificationsPage() {
                   {n.body}
                 </p>
 
-                {n.data?.booking_id && (
+                {Boolean(n.data?.booking_id) && (
                   <div
                     style={{
                       display: 'flex',

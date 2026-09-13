@@ -53,7 +53,9 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer, onBook }) => {
           <div>
             <div className={styles.providerName}>
               <span>{offer.provider?.name || 'Verified Provider'}</span>
-              <ShieldCheck size={15} color="#10B981" title="DPDP Verified" />
+              <span title="DPDP Verified" style={{ display: 'inline-flex' }}>
+                <ShieldCheck size={15} color="#10B981" />
+              </span>
             </div>
             <div className={styles.ratingRow}>
               <Star size={13} fill="#F59E0B" color="#F59E0B" />

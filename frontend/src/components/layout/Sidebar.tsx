@@ -13,6 +13,8 @@ import {
   MessageSquare,
   Bell,
   Car,
+  Settings,
+  ShieldCheck,
 } from 'lucide-react';
 import styles from './Sidebar.module.css';
 
