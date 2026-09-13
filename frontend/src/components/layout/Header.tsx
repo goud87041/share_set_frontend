@@ -3,10 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bell, Search, Menu, User, Car, Settings, LogOut } from 'lucide-react';
+import { Search, Menu, User, Car, Settings, LogOut } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import { Dropdown, DropdownItem } from '../ui/Dropdown';
 import { Input } from '../ui/Input';
+import { NotificationBell } from '../notifications/NotificationBell';
 import { useAuthStore } from '@/stores/authStore';
 import styles from './Header.module.css';
 
@@ -22,7 +23,6 @@ export interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   onToggleSidebar,
-  unreadNotifications = 2,
   user: propUser,
 }) => {
   const router = useRouter();
@@ -100,16 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className={styles.rightSection}>
-        <button
-          className={styles.iconButton}
-          aria-label="Notifications"
-          onClick={() => router.push('/notifications')}
-        >
-          <Bell size={18} />
-          {unreadNotifications > 0 && (
-            <span className={styles.notificationBadge}>{unreadNotifications}</span>
-          )}
-        </button>
+        <NotificationBell />
 
         <Dropdown
           trigger={

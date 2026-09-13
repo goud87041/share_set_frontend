@@ -47,9 +47,9 @@ The **backend is 100% complete** (all 10 phases done) — 12 REST modules, 13 da
 - [x] **Phase 5 — Seeker Requests & Booking Lifecycle** *(Completed)*
 - [x] **Phase 6 — Meetup Negotiation & Contact Release** *(Completed)*
 - [x] **Phase 7 — Real-Time Chat, WebSocket Layer & Live Tracking** *(Completed)*
-- [ ] **Phase 8 — Payments (UPI Intent, Collect, QR)** *(Pending)*
-- [ ] **Phase 9 — Reviews, Notifications & Reports** *(Pending)*
-- [ ] **Phase 10 — Polish, Responsive Design, Performance & SEO** *(Pending)*
+- [x] **Phase 8 — Payments (UPI Intent, Collect, QR)** *(Completed)*
+- [x] **Phase 9 — Reviews, Notifications & Reports** *(Completed)*
+- [x] **Phase 10 — Polish, Responsive Design, Performance & SEO** *(Completed)*
 
 ---
 
@@ -600,7 +600,7 @@ Implement Socket.IO client, booking-scoped real-time chat, typing indicators, st
 
 ---
 
-## [ ] Phase 8 — Payments (UPI Intent, Collect, QR)
+## [x] Phase 8 — Payments (UPI Intent, Collect, QR)
 
 ### Overview
 Integrate Razorpay payment flows — UPI Intent (deep-link to GPay/PhonePe/Paytm), UPI Collect (VPA push), and UPI QR code rendering.
@@ -653,7 +653,7 @@ Integrate Razorpay payment flows — UPI Intent (deep-link to GPay/PhonePe/Paytm
 
 ---
 
-## [ ] Phase 9 — Reviews, Notifications & Reports
+## [x] Phase 9 — Reviews, Notifications & Reports
 
 ### Overview
 Build post-trip review submission, notification inbox with real-time updates, and abuse reporting.
@@ -724,7 +724,7 @@ Build post-trip review submission, notification inbox with real-time updates, an
 
 ---
 
-## [ ] Phase 10 — Polish, Responsive Design, Performance & SEO
+## [x] Phase 10 — Polish, Responsive Design, Performance & SEO
 
 ### Overview
 Final polish pass — responsive design audit, performance optimizations, SEO metadata, PWA configuration, error boundaries, and deployment preparation.
@@ -845,12 +845,12 @@ npm run lint
 | 3 | ~8 | Dashboard, profile, settings, spaces CRUD | [x] Completed |
 | 4 | ~5 | Offer creation, smart search, map components | [x] Completed |
 | 5 | ~6 | Requests, booking list, booking detail, state machine UI | [x] Completed |
-| 6 | ~4 | Meetup negotiation, contact release banner | [ ] Pending |
-| 7 | ~8 | Socket client, chat, live tracking, geolocation, notifications store | [ ] Pending |
-| 8 | ~6 | Payment flows (Intent, Collect, QR), success screen | [ ] Pending |
-| 9 | ~8 | Reviews, notification inbox, reports | [ ] Pending |
-| 10 | ~6 | Error boundaries, SEO, 404, responsive polish | [ ] Pending |
-| **Total** | **~79** | Complete production frontend | **5/10 Done** |
+| 6 | ~4 | Meetup negotiation, contact release banner | [x] Completed |
+| 7 | ~8 | Socket client, chat, live tracking, geolocation, notifications store | [x] Completed |
+| 8 | ~6 | Payment flows (Intent, Collect, QR), success screen | [x] Completed |
+| 9 | ~8 | Reviews, notification inbox, reports | [x] Completed |
+| 10 | ~6 | Error boundaries, SEO, 404, responsive polish | [x] Completed |
+| **Total** | **~79** | Complete production frontend | **10/10 Done** |
 
 > [!IMPORTANT]
 > This plan assumes the backend API is running locally at `http://localhost:3000`. The frontend will be developed at `http://localhost:3001` (Next.js default when port 3000 is occupied).

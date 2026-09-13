@@ -14,6 +14,8 @@ import {
   MapPin,
   MessageSquare,
   Navigation,
+  Star,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   getBooking,
@@ -34,6 +36,8 @@ import { MeetupNegotiation } from '@/components/meetup/MeetupNegotiation';
 import { ChatWindow } from '@/components/chat/ChatWindow';
 import { LiveTrackingMap } from '@/components/tracking/LiveTrackingMap';
 import { PaymentFlow } from '@/components/payments/PaymentFlow';
+import { ReviewPrompt } from '@/components/reviews/ReviewPrompt';
+import { ReportModal } from '@/components/reports/ReportModal';
 import styles from './bookingDetail.module.css';
 
 const TIMELINE_STAGES: { status: BookingStatus; label: string }[] = [
@@ -57,6 +61,8 @@ export default function BookingDetailPage() {
   const [actionLoading, setActionLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<'chat' | 'meetup' | 'tracking'>('chat');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showReviewPrompt, setShowReviewPrompt] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -348,7 +354,7 @@ export default function BookingDetailPage() {
                 size="md"
                 leftIcon={<CreditCard size={16} />}
                 style={{ width: '100%' }}
-                onClick={() => handleTransition('paid')}
+                onClick={() => setShowPaymentModal(true)}
               >
                 Pay via Instant UPI Escrow (₹{booking.total_price})
               </Button>
@@ -393,8 +399,19 @@ export default function BookingDetailPage() {
             )}
 
             {booking.status === 'completed' && (
-              <div style={{ padding: '0.75rem', background: 'rgba(16, 185, 129, 0.15)', borderRadius: '8px', color: '#10B981', textAlign: 'center', fontWeight: 600 }}>
-                ✓ Trip Successfully Completed &amp; Settled
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div style={{ padding: '0.75rem', background: 'rgba(16, 185, 129, 0.15)', borderRadius: '8px', color: '#10B981', textAlign: 'center', fontWeight: 600 }}>
+                  ✓ Trip Successfully Completed &amp; Settled
+                </div>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  leftIcon={<Star size={16} color="#F59E0B" />}
+                  style={{ width: '100%' }}
+                  onClick={() => setShowReviewPrompt(true)}
+                >
+                  Rate &amp; Review {otherParty?.name || otherRole}
+                </Button>
               </div>
             )}
           </div>
@@ -428,6 +445,16 @@ export default function BookingDetailPage() {
                 <div style={{ color: '#94A3B8', marginTop: 2 }}>Plate: {booking.offer.space.plate_number}</div>
               </div>
             )}
+
+            <Button
+              variant="ghost"
+              size="sm"
+              leftIcon={<AlertTriangle size={14} color="#EF4444" />}
+              style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '0.25rem', alignSelf: 'flex-start' }}
+              onClick={() => setShowReportModal(true)}
+            >
+              Report Safety / Conduct Issue
+            </Button>
           </div>
 
           {/* Fare Summary */}
@@ -529,6 +556,44 @@ export default function BookingDetailPage() {
           />
         )}
       </div>
+
+      {/* ─── 5. Payment Flow Modal (Phase 8) ─── */}
+      <PaymentFlow
+        bookingId={booking.id}
+        amount={booking.total_price}
+        seats={booking.capacity_reserved}
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        onPaymentComplete={() => {
+          handleTransition('paid');
+          setActiveTab('meetup');
+        }}
+      />
+
+      {/* ─── 6. Review Prompt Modal (Phase 9) ─── */}
+      <ReviewPrompt
+        bookingId={booking.id}
+        revieweeId={otherParty?.id || 'usr_other'}
+        revieweeName={otherParty?.name || otherRole}
+        isOpen={showReviewPrompt}
+        onClose={() => setShowReviewPrompt(false)}
+        onReviewSubmitted={() => {
+          showToast({
+            type: 'success',
+            title: 'Review Saved',
+            message: 'Your review has been verified and posted.',
+          });
+        }}
+      />
+
+      {/* ─── 7. Safety Conduct Report Modal (Phase 9) ─── */}
+      <ReportModal
+        reportedUserId={otherParty?.id || 'usr_other'}
+        reportedUserName={otherParty?.name || otherRole}
+        bookingId={booking.id}
+        isOpen={showReportModal}
+        onClose={() => setShowReportModal(false)}
+      />
     </div>
   );
 }
