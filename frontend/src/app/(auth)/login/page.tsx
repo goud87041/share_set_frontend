@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail,
@@ -19,7 +19,26 @@ import styles from './login.module.css';
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { showToast } = useToast();
+
+  /* Show OAuth error if redirected back from failed Google login */
+  useEffect(() => {
+    const error = searchParams.get('error');
+    if (error) {
+      const messages: Record<string, string> = {
+        oauth_failed: 'Google sign-in was cancelled or failed. Please try again.',
+        token_failed: 'Authentication succeeded but session could not be created. Please try again.',
+        missing_tokens: 'Sign-in could not be completed. Please try again.',
+        profile_fetch_failed: 'Signed in but profile could not be loaded. Please try again.',
+      };
+      showToast({
+        type: 'error',
+        title: 'Sign-in failed',
+        message: messages[error] ?? 'An unexpected error occurred during sign-in.',
+      });
+    }
+  }, [searchParams, showToast]);
 
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');

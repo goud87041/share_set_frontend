@@ -15,7 +15,7 @@ import type { NextRequest } from 'next/server';
  * - Redirect authenticated users away from /login to /dashboard
  */
 
-const PUBLIC_ROUTES = ['/login', '/verify', '/privacy', '/terms'];
+const PUBLIC_ROUTES = ['/login', '/verify', '/privacy', '/terms', '/callback', '/auth/callback'];
 const AUTH_COOKIE = 'auth_session';
 
 export function middleware(request: NextRequest) {

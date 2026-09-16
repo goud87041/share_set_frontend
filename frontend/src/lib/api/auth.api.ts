@@ -79,6 +79,7 @@ export async function logout() {
  * Get Google OAuth redirect URL.
  */
 export function getGoogleAuthUrl(): string {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-  return `${baseUrl}/auth/google`;
+  const rawUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const origin = rawUrl.replace(/\/api\/v1\/?$/i, '').replace(/\/+$/, '');
+  return `${origin}/auth/google`;
 }
