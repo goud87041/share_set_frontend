@@ -32,7 +32,8 @@ export const NotificationBell: React.FC = () => {
     fetchUnreadCount();
     const cleanup = initSocketListeners();
     return () => cleanup();
-  }, [fetchUnreadCount, initSocketListeners]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Close on outside click
   useEffect(() => {

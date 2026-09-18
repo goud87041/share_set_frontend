@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { getSocket } from '@/lib/socket/socketClient';
-import apiClient from '@/lib/api/client';
+import apiClient, { getAccessToken } from '@/lib/api/client';
 
 export interface AppNotification {
   id: string;
@@ -75,6 +75,8 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
   },
 
   fetchUnreadCount: async () => {
+    // Skip if user is not authenticated — avoids 401 spam
+    if (!getAccessToken()) return;
     try {
       const res = await apiClient.get('/notifications/unread-count');
       const count = res.data?.unread_count ?? res.data?.count ?? 0;
