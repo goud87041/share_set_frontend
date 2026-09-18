@@ -45,17 +45,9 @@ export default function AuthCallbackPage() {
         // 1. Persist tokens so apiClient can use them
         setTokens(accessToken, refreshToken);
 
-        // 2. Fetch full user profile from backend (with fallback from URL params)
-        let user;
-        try {
-          user = await getProfile();
-        } catch {
-          user = {
-            id: params.get('id') || '',
-            email: params.get('email') || '',
-            name: params.get('name') || '',
-          };
-        }
+        // 2. Fetch full user profile from backend
+        //    If this fails, the tokens are invalid/backend unreachable — redirect to login.
+        const user = await getProfile();
 
         // 3. Hydrate auth store (sets cookie + localStorage)
         login(user, accessToken, refreshToken);
