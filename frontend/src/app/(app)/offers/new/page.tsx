@@ -418,7 +418,7 @@ function NewOfferContent() {
             </Button>
           )}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
