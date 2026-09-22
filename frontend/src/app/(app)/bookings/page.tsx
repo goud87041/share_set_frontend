@@ -28,6 +28,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
+import { getAccessToken } from '@/lib/api/client';
 import styles from './bookings.module.css';
 
 type FilterTab = 'all' | 'pending' | 'active' | 'completed' | 'cancelled';
@@ -41,8 +42,12 @@ export default function BookingsPage() {
   const [filter, setFilter] = useState<FilterTab>('all');
 
   useEffect(() => {
+    if (!getAccessToken()) {
+      setLoading(false);
+      return;
+    }
     loadBookings();
-  }, []);
+  }, [user]);
 
   async function loadBookings() {
     setLoading(true);

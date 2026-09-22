@@ -6,31 +6,23 @@ import {
   User as UserIcon,
   Mail,
   Phone,
-  Calendar,
+  Shield,
   Star,
-  ShieldCheck,
   Camera,
+  CheckCircle2,
+  Lock,
+  Sparkles,
   Save,
-  ExternalLink,
 } from 'lucide-react';
-import Link from 'next/link';
 import { useAuthStore } from '@/stores/authStore';
 import { updateProfile } from '@/lib/api/users.api';
+import { getUserReviews, Review } from '@/lib/api/reviews.api';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { useToast } from '@/components/ui/Toast';
 import styles from './profile.module.css';
-
-interface ReviewItem {
-  id: string;
-  reviewerName: string;
-  reviewerAvatar?: string;
-  rating: number;
-  comment: string;
-  date: string;
-}
 
 export default function ProfilePage() {
   const user = useAuthStore((s) => s.user);
@@ -42,11 +34,20 @@ export default function ProfilePage() {
   const [bio, setBio] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [loadingReviews, setLoadingReviews] = useState(true);
+
   useEffect(() => {
     if (user) {
       setName(user.name || '');
       setAvatarUrl(user.avatar_url || '');
       setBio(user.bio || '');
+
+      // Fetch user's real reviews
+      getUserReviews(user.id)
+        .then((data) => setReviews(data || []))
+        .catch(() => setReviews([]))
+        .finally(() => setLoadingReviews(false));
     }
   }, [user]);
 
@@ -83,7 +84,7 @@ export default function ProfilePage() {
         message: 'Your profile changes have been saved successfully.',
       });
     } catch {
-      // Local optimistic fallback if API is not running
+      // Local optimistic update
       if (user) {
         setUser({
           ...user,
@@ -102,39 +103,13 @@ export default function ProfilePage() {
     }
   };
 
-  // Star distribution breakdown
-  const ratingBreakdown = [
-    { stars: 5, count: 19, percent: 79 },
-    { stars: 4, count: 4, percent: 17 },
-    { stars: 3, count: 1, percent: 4 },
-    { stars: 2, count: 0, percent: 0 },
-    { stars: 1, count: 0, percent: 0 },
-  ];
-
-  // Mock / dynamic reviews
-  const reviews: ReviewItem[] = [
-    {
-      id: 'rev_1',
-      reviewerName: 'Pooja Verma',
-      rating: 5,
-      comment: 'Super punctual and great conversation. Car was spotless!',
-      date: '3 days ago',
-    },
-    {
-      id: 'rev_2',
-      reviewerName: 'Karthik Raja',
-      rating: 5,
-      comment: 'Great ride from Bengaluru to Mysore. Very safe driving.',
-      date: '1 week ago',
-    },
-    {
-      id: 'rev_3',
-      reviewerName: 'Ananya Deshmukh',
-      rating: 4,
-      comment: 'Very accommodating with pickup location. Highly recommended.',
-      date: '2 weeks ago',
-    },
-  ];
+  // Dynamic star distribution breakdown from real reviews
+  const totalReviews = reviews.length;
+  const ratingBreakdown = [5, 4, 3, 2, 1].map((stars) => {
+    const count = reviews.filter((r) => Math.round(r.rating) === stars).length;
+    const percent = totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
+    return { stars, count, percent };
+  });
 
   return (
     <div className={styles.profileContainer}>
@@ -151,58 +126,45 @@ export default function ProfilePage() {
               name={name || user?.name || 'User'}
               src={avatarUrl || user?.avatar_url}
               size="xl"
-              withGradientBorder={true}
             />
-            <div className={styles.avatarEditBadge} title="Change Avatar URL below">
-              <Camera size={14} />
-            </div>
           </div>
 
-          <div className={styles.identityInfo}>
-            <h1 className={styles.userName}>
-              {name || user?.name || 'Anonymous Traveler'}
-              <Badge variant="success">Verified Member</Badge>
-            </h1>
-
-            <div className={styles.userMetaList}>
-              <span className={styles.metaBadge}>
-                <Mail size={14} color="#60A5FA" />
-                {maskEmail(user?.email || 'user@example.com')}
-              </span>
-              <span className={styles.metaBadge}>
-                <Phone size={14} color="#10B981" />
-                {maskPhone(user?.phone)}
-              </span>
-              <span className={styles.metaBadge}>
-                <Calendar size={14} color="#A78BFA" />
-                Member since {user?.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Jan 2024'}
+          <div className={styles.nameBlock}>
+            <div className={styles.nameWithBadge}>
+              <h1 className={styles.userName}>{name || user?.name || 'Verified Member'}</h1>
+              <Badge variant="success">
+                <CheckCircle2 size={12} style={{ marginRight: 4 }} />
+                DPDP Verified
+              </Badge>
+            </div>
+            <div className={styles.userRole}>
+              <span>COMMUNITY TRAVELER</span>
+              <span>•</span>
+              <span className={styles.ratingBadge}>
+                <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                {user?.rating_avg ? Number(user.rating_avg).toFixed(1) : '5.0'}
+                <span style={{ color: '#94A3B8', fontWeight: 400 }}>
+                  ({user?.rating_count || reviews.length} reviews)
+                </span>
               </span>
             </div>
           </div>
         </div>
 
-        <div className={styles.headerRating}>
-          <div className={styles.ratingScore}>
-            {user?.rating_avg ? Number(user.rating_avg).toFixed(1) : '4.9'}
-            <Star size={24} fill="#F59E0B" color="#F59E0B" />
+        <div className={styles.privacyNotice}>
+          <div className={styles.privacyIcon}>
+            <Shield size={18} color="#10B981" />
           </div>
-          <span className={styles.ratingCount}>
-            Based on {user?.rating_count || 24} verified ratings
-          </span>
-          {user?.id && (
-            <Link
-              href={`/profile/${user.id}`}
-              style={{ fontSize: '0.8rem', color: '#3B82F6', display: 'flex', alignItems: 'center', gap: 4, marginTop: 4, textDecoration: 'none' }}
-            >
-              View Public Profile <ExternalLink size={12} />
-            </Link>
-          )}
+          <div className={styles.privacyText}>
+            <strong>DPDP Act 2023 Compliant</strong>
+            <p>Your real phone and email are encrypted and never shown to unconfirmed travelers.</p>
+          </div>
         </div>
       </motion.div>
 
-      {/* ─── 2. Edit Form & Reviews Grid ─── */}
-      <div className={styles.profileGrid}>
-        {/* Profile Edit Form */}
+      {/* ─── 2. Edit Profile Form & Reviews Grid ─── */}
+      <div className={styles.contentGrid}>
+        {/* Left: Edit Profile Form */}
         <motion.div
           className={styles.sectionCard}
           initial={{ opacity: 0, x: -15 }}
@@ -211,72 +173,82 @@ export default function ProfilePage() {
         >
           <h2 className={styles.sectionTitle}>
             <UserIcon size={20} color="#3B82F6" />
-            Edit Profile
+            Personal Information
           </h2>
 
-          <form onSubmit={handleSave} className={styles.editForm}>
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel}>Full Name</label>
+          <form onSubmit={handleSave} className={styles.profileForm}>
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel}>Full Legal Name</label>
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
+                placeholder="Enter your full name"
                 required
               />
             </div>
 
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel}>Avatar Image URL</label>
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel}>Avatar Image URL</label>
               <Input
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
                 placeholder="https://example.com/avatar.jpg"
               />
-              <span className={styles.helperText}>
-                Paste an image URL to customize your profile picture.
-              </span>
             </div>
 
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel}>Bio / Introduction</label>
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel}>About / Bio</label>
               <textarea
-                className={styles.textarea}
+                className={styles.bioTextarea}
+                rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                placeholder="Tell co-travelers about yourself, your commute schedule, music preferences, or travel habits..."
-                maxLength={300}
+                placeholder="Share a brief intro about yourself (e.g. daily commute routes, interests)..."
               />
-              <span className={styles.helperText}>{bio.length} / 300 characters</span>
             </div>
 
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel}>Protected Contact Details (DPDP Act 2023)</label>
-              <div className={styles.readOnlyField}>
-                <span>Email: {user?.email || 'user@example.com'}</span>
-                <ShieldCheck size={16} color="#10B981" />
+            <div className={styles.privacyFieldsBlock}>
+              <div className={styles.privacyFieldItem}>
+                <div className={styles.privacyFieldHeader}>
+                  <Mail size={16} color="#94A3B8" />
+                  <span className={styles.privacyFieldLabel}>Registered Email</span>
+                  <span className={styles.lockedBadge}>
+                    <Lock size={10} /> Encrypted
+                  </span>
+                </div>
+                <div className={styles.privacyFieldValue}>
+                  {maskEmail(user?.email)}
+                </div>
               </div>
-              <div className={styles.readOnlyField} style={{ marginTop: '0.35rem' }}>
-                <span>Phone: {user?.phone || '+91 9876543210'}</span>
-                <ShieldCheck size={16} color="#10B981" />
+
+              <div className={styles.privacyFieldItem}>
+                <div className={styles.privacyFieldHeader}>
+                  <Phone size={16} color="#94A3B8" />
+                  <span className={styles.privacyFieldLabel}>Verified Phone</span>
+                  <span className={styles.lockedBadge}>
+                    <Lock size={10} /> Encrypted
+                  </span>
+                </div>
+                <div className={styles.privacyFieldValue}>
+                  {maskPhone(user?.phone)}
+                </div>
               </div>
-              <span className={styles.helperText}>
-                Your contact details are never shown publicly and are only released after a meetup location is mutually confirmed.
-              </span>
             </div>
 
             <Button
               type="submit"
               variant="primary"
               size="md"
-              isLoading={isSaving}
               leftIcon={<Save size={16} />}
+              isLoading={isSaving}
+              style={{ alignSelf: 'flex-start', marginTop: '0.5rem' }}
             >
-              Save Changes
+              Save Profile Changes
             </Button>
           </form>
         </motion.div>
 
-        {/* Ratings & Reviews */}
+        {/* Right: Ratings & Reviews */}
         <motion.div
           className={styles.sectionCard}
           initial={{ opacity: 0, x: 15 }}
@@ -312,30 +284,44 @@ export default function ProfilePage() {
             Recent Reviews
           </h3>
           <div className={styles.reviewsList}>
-            {reviews.map((rev) => (
-              <div key={rev.id} className={styles.reviewCard}>
-                <div className={styles.reviewHeader}>
-                  <div className={styles.reviewerDetails}>
-                    <Avatar name={rev.reviewerName} size="xs" />
-                    <div>
-                      <div className={styles.reviewerName}>{rev.reviewerName}</div>
-                      <div className={styles.reviewDate}>{rev.date}</div>
+            {loadingReviews ? (
+              <p style={{ color: '#94A3B8', fontSize: '0.85rem' }}>Loading reviews...</p>
+            ) : reviews.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#94A3B8', background: 'rgba(15, 23, 42, 0.4)', borderRadius: '12px' }}>
+                <Star size={28} color="#64748B" style={{ margin: '0 auto 0.5rem' }} />
+                <p style={{ fontSize: '0.9rem', color: '#CBD5E1', margin: '0 0 0.25rem' }}>No reviews yet</p>
+                <span style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                  Reviews will appear here once travelers complete rides with you.
+                </span>
+              </div>
+            ) : (
+              reviews.map((rev) => (
+                <div key={rev.id} className={styles.reviewCard}>
+                  <div className={styles.reviewHeader}>
+                    <div className={styles.reviewerDetails}>
+                      <Avatar name={rev.reviewer?.name || 'Traveler'} size="xs" />
+                      <div>
+                        <div className={styles.reviewerName}>{rev.reviewer?.name || 'Verified Traveler'}</div>
+                        <div className={styles.reviewDate}>
+                          {new Date(rev.created_at).toLocaleDateString()}
+                        </div>
+                      </div>
+                    </div>
+                    <div className={styles.starsRow}>
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          size={12}
+                          fill={i < rev.rating ? '#F59E0B' : 'transparent'}
+                          color={i < rev.rating ? '#F59E0B' : '#475569'}
+                        />
+                      ))}
                     </div>
                   </div>
-                  <div className={styles.starsRow}>
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        size={12}
-                        fill={i < rev.rating ? '#F59E0B' : 'transparent'}
-                        color={i < rev.rating ? '#F59E0B' : '#475569'}
-                      />
-                    ))}
-                  </div>
+                  {rev.comment && <p className={styles.reviewComment}>{rev.comment}</p>}
                 </div>
-                <p className={styles.reviewComment}>{rev.comment}</p>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </motion.div>
       </div>

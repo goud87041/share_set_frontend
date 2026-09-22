@@ -20,6 +20,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import styles from './spaces.module.css';
+import { getAccessToken } from '@/lib/api/client';
 
 export default function SpacesPage() {
   const { showToast } = useToast();
@@ -31,6 +32,10 @@ export default function SpacesPage() {
 
   // Load spaces
   useEffect(() => {
+    if (!getAccessToken()) {
+      setLoading(false);
+      return;
+    }
     loadSpaces();
   }, []);
 

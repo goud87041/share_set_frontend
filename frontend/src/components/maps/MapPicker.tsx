@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { MapPin, Navigation, Clock, Compass, Sparkles } from 'lucide-react';
+import { MapPin, Navigation, Compass } from 'lucide-react';
 import { LocationPoint } from '@/lib/api/offers.api';
-import { Input } from '@/components/ui/Input';
+import { LocationAutocomplete } from '@/components/ui/LocationAutocomplete';
+import { PlaceSuggestion } from '@/lib/api/places.api';
 import styles from './mapPicker.module.css';
 
 export interface RouteInfo {
@@ -31,6 +31,7 @@ const POPULAR_HUBS: { [city: string]: LocationPoint } = {
 };
 
 function calculateHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  if (!lat1 || !lon1 || !lat2 || !lon2) return 15;
   const R = 6371; // Earth radius in km
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
@@ -51,31 +52,31 @@ export const MapPicker: React.FC<MapPickerProps> = ({
 }) => {
   const [origin, setOrigin] = useState<LocationPoint>(
     initialOrigin || {
-      name: 'Koramangala, Bengaluru',
+      name: '',
       lat: 12.9352,
       lng: 77.6245,
-      city: 'Bengaluru',
-    },
+      city: '',
+    }
   );
 
   const [destination, setDestination] = useState<LocationPoint>(
     initialDestination || {
-      name: 'Electronic City, Bengaluru',
-      lat: 12.8399,
-      lng: 77.677,
-      city: 'Bengaluru',
-    },
+      name: '',
+      lat: 12.9698,
+      lng: 77.75,
+      city: '',
+    }
   );
 
   const distanceKm = Math.max(
-    8,
-    calculateHaversineKm(origin.lat, origin.lng, destination.lat, destination.lng),
+    5,
+    calculateHaversineKm(origin.lat, origin.lng, destination.lat, destination.lng)
   );
   // Estimate ~45 km/h avg speed including traffic
   const durationMinutes = Math.round((distanceKm / 45) * 60);
 
   useEffect(() => {
-    if (onChange) {
+    if (onChange && origin.name && destination.name) {
       onChange({
         origin,
         destination,
@@ -110,15 +111,19 @@ export const MapPicker: React.FC<MapPickerProps> = ({
             <MapPin size={14} color="#10B981" />
             Origin / Pickup Corridor
           </label>
-          <Input
+          <LocationAutocomplete
             value={origin.name}
-            onChange={(e) =>
+            onChange={(name) => setOrigin((prev) => ({ ...prev, name }))}
+            onSelect={(place: PlaceSuggestion) =>
               setOrigin({
-                ...origin,
-                name: e.target.value,
+                name: place.name,
+                lat: place.lat,
+                lng: place.lng,
+                city: place.city,
               })
             }
-            placeholder="Search address or area..."
+            placeholder="Search address, landmark or area..."
+            icon="pin"
           />
           <div className={styles.presetsBar}>
             {['Bengaluru', 'Mumbai', 'Pune', 'Hyderabad'].map((city) => (
@@ -139,15 +144,19 @@ export const MapPicker: React.FC<MapPickerProps> = ({
             <Navigation size={14} color="#3B82F6" />
             Destination / Drop-off Corridor
           </label>
-          <Input
+          <LocationAutocomplete
             value={destination.name}
-            onChange={(e) =>
+            onChange={(name) => setDestination((prev) => ({ ...prev, name }))}
+            onSelect={(place: PlaceSuggestion) =>
               setDestination({
-                ...destination,
-                name: e.target.value,
+                name: place.name,
+                lat: place.lat,
+                lng: place.lng,
+                city: place.city,
               })
             }
-            placeholder="Search drop-off location..."
+            placeholder="Search drop-off location or city..."
+            icon="navigation"
           />
           <div className={styles.presetsBar}>
             {['Pune', 'Goa', 'Chennai', 'Delhi'].map((city) => (
@@ -180,7 +189,7 @@ export const MapPicker: React.FC<MapPickerProps> = ({
             </filter>
           </defs>
 
-          {/* Route curve connecting Origin (50, 160) to Destination (450, 80) */}
+          {/* Route curve connecting Origin (60, 160) to Destination (440, 80) */}
           <path
             d="M 60 160 Q 220 220, 260 120 T 440 80"
             fill="none"
@@ -194,14 +203,14 @@ export const MapPicker: React.FC<MapPickerProps> = ({
           <circle cx="60" cy="160" r="10" fill="#10B981" />
           <circle cx="60" cy="160" r="16" fill="rgba(16, 185, 129, 0.25)" />
           <text x="60" y="195" fill="#10B981" fontSize="12" fontWeight="700" textAnchor="middle">
-            {origin.name.split(',')[0]}
+            {origin.name ? origin.name.split(',')[0] : 'Origin'}
           </text>
 
           {/* Destination Pin */}
           <circle cx="440" cy="80" r="10" fill="#3B82F6" />
           <circle cx="440" cy="80" r="16" fill="rgba(59, 130, 246, 0.25)" />
           <text x="440" y="55" fill="#60A5FA" fontSize="12" fontWeight="700" textAnchor="middle">
-            {destination.name.split(',')[0]}
+            {destination.name ? destination.name.split(',')[0] : 'Destination'}
           </text>
         </svg>
 

@@ -9,3 +9,4 @@ export * from './Skeleton';
 export * from './EmptyState';
 export * from './Tabs';
 export * from './Dropdown';
+export * from './LocationAutocomplete';

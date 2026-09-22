@@ -18,10 +18,10 @@ export default function NewRequestPage() {
   const { showToast } = useToast();
 
   const [routeInfo, setRouteInfo] = useState<RouteInfo>({
-    origin: { name: 'Indiranagar, Bengaluru', lat: 12.9784, lng: 77.6408, city: 'Bengaluru' },
-    destination: { name: 'Electronic City Phase 1', lat: 12.8399, lng: 77.677, city: 'Bengaluru' },
-    distanceKm: 22,
-    durationMinutes: 45,
+    origin: { name: '', lat: 12.9784, lng: 77.6408, city: '' },
+    destination: { name: '', lat: 12.8399, lng: 77.677, city: '' },
+    distanceKm: 0,
+    durationMinutes: 0,
   });
 
   const now = new Date();
@@ -40,6 +40,14 @@ export default function NewRequestPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!routeInfo.origin.name || !routeInfo.destination.name) {
+      showToast({
+        type: 'warning',
+        title: 'Route Required',
+        message: 'Please specify both origin and destination corridors.',
+      });
+      return;
+    }
     setIsSubmitting(true);
     try {
       await createRequest({

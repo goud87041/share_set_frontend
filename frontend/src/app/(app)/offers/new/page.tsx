@@ -32,10 +32,10 @@ export default function NewOfferPage() {
   // Offer fields
   const [selectedSpaceId, setSelectedSpaceId] = useState<string>(preselectedSpaceId || '');
   const [routeInfo, setRouteInfo] = useState<RouteInfo>({
-    origin: { name: 'Koramangala, Bengaluru', lat: 12.9352, lng: 77.6245, city: 'Bengaluru' },
-    destination: { name: 'Electronic City, Bengaluru', lat: 12.8399, lng: 77.677, city: 'Bengaluru' },
-    distanceKm: 18,
-    durationMinutes: 35,
+    origin: { name: '', lat: 12.9352, lng: 77.6245, city: '' },
+    destination: { name: '', lat: 12.8399, lng: 77.677, city: '' },
+    distanceKm: 0,
+    durationMinutes: 0,
   });
 
   // Default departure: tomorrow at 8:00 AM
@@ -58,41 +58,10 @@ export default function NewOfferPage() {
           setSpaces(data);
           if (!selectedSpaceId) setSelectedSpaceId(data[0].id);
         } else {
-          // Fallback spaces for seamless testing
-          const demoSpace: Space = {
-            id: 'sp_demo_1',
-            user_id: 'usr_1',
-            type: 'car',
-            title: 'Honda City ZX (Pearl White)',
-            make: 'Honda',
-            model: 'City ZX',
-            year: 2022,
-            plate_number: 'KA 03 MX 4589',
-            capacity: 4,
-            capacity_unit: 'seats',
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          };
-          setSpaces([demoSpace]);
-          setSelectedSpaceId(demoSpace.id);
+          setSpaces([]);
         }
       } catch {
-        const demoSpace: Space = {
-          id: 'sp_demo_1',
-          user_id: 'usr_1',
-          type: 'car',
-          title: 'Honda City ZX (Pearl White)',
-          make: 'Honda',
-          model: 'City ZX',
-          year: 2022,
-          plate_number: 'KA 03 MX 4589',
-          capacity: 4,
-          capacity_unit: 'seats',
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        };
-        setSpaces([demoSpace]);
-        setSelectedSpaceId(demoSpace.id);
+        setSpaces([]);
       } finally {
         setLoadingSpaces(false);
       }
@@ -102,7 +71,7 @@ export default function NewOfferPage() {
 
   // Calculate estimated arrival
   const departureDate = new Date(departureTime);
-  const arrivalDate = new Date(departureDate.getTime() + routeInfo.durationMinutes * 60000);
+  const arrivalDate = new Date(departureDate.getTime() + (routeInfo.durationMinutes || 45) * 60000);
   const estimatedArrivalStr = arrivalDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   const selectedSpace = spaces.find((s) => s.id === selectedSpaceId);
@@ -110,6 +79,10 @@ export default function NewOfferPage() {
   const handleNext = () => {
     if (step === 1 && !selectedSpaceId) {
       showToast({ type: 'warning', title: 'Vehicle Required', message: 'Please select a registered vehicle.' });
+      return;
+    }
+    if (step === 2 && (!routeInfo.origin.name || !routeInfo.destination.name)) {
+      showToast({ type: 'warning', title: 'Route Required', message: 'Please specify both origin and destination corridors.' });
       return;
     }
     setStep((s) => Math.min(s + 1, 4));

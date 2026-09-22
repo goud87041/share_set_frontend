@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Search as SearchIcon,
   MapPin,
@@ -10,23 +10,40 @@ import {
   Users,
   PlusCircle,
   Car,
-  CheckCircle2,
 } from 'lucide-react';
 import { searchOffers, ScoredOffer } from '@/lib/api/offers.api';
 import { createBooking } from '@/lib/api/bookings.api';
+import { PlaceSuggestion } from '@/lib/api/places.api';
 import { OfferCard } from '@/components/search/OfferCard';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
+import { LocationAutocomplete } from '@/components/ui/LocationAutocomplete';
 import styles from './search.module.css';
 
-export default function SearchPage() {
+function SearchPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { showToast } = useToast();
 
-  const [originText, setOriginText] = useState('Koramangala, Bengaluru');
-  const [destText, setDestText] = useState('Whitefield Tech Park');
+  const initialFrom = searchParams.get('from') || '';
+  const initialTo = searchParams.get('to') || '';
+  const initialFromLat = searchParams.get('fromLat') ? Number(searchParams.get('fromLat')) : undefined;
+  const initialFromLng = searchParams.get('fromLng') ? Number(searchParams.get('fromLng')) : undefined;
+  const initialToLat = searchParams.get('toLat') ? Number(searchParams.get('toLat')) : undefined;
+  const initialToLng = searchParams.get('toLng') ? Number(searchParams.get('toLng')) : undefined;
+
+  const [originText, setOriginText] = useState(initialFrom);
+  const [destText, setDestText] = useState(initialTo);
+  const [originPoint, setOriginPoint] = useState<{ lat?: number; lng?: number }>({
+    lat: initialFromLat,
+    lng: initialFromLng,
+  });
+  const [destPoint, setDestPoint] = useState<{ lat?: number; lng?: number }>({
+    lat: initialToLat,
+    lng: initialToLng,
+  });
+
   const [seatsNeeded, setSeatsNeeded] = useState(1);
   const [sortBy, setSortBy] = useState<'match' | 'price' | 'time' | 'rating'>('match');
 
@@ -40,131 +57,32 @@ export default function SearchPage() {
 
   useEffect(() => {
     handleSearch();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function handleSearch() {
+  async function handleSearch(
+    originCoords = originPoint,
+    destCoords = destPoint
+  ) {
     setLoading(true);
     try {
       const data = await searchOffers({
         capacity: seatsNeeded,
+        origin_lat: originCoords.lat,
+        origin_lng: originCoords.lng,
+        dest_lat: destCoords.lat,
+        dest_lng: destCoords.lng,
       });
 
       if (data && data.length > 0) {
-        // Enrich with match scores for ranking
         const scored: ScoredOffer[] = data.map((d, index) => ({
           ...d,
-          match_score: Math.max(70, 96 - index * 6),
+          match_score: d.status === 'active' ? Math.max(70, 96 - index * 6) : 60,
         }));
         setOffers(scored);
       } else {
-        // Fallback realistic AI scored matches
-        setOffers([
-          {
-            id: 'off_1',
-            provider_id: 'usr_p1',
-            space_id: 'sp_1',
-            origin: { name: 'Koramangala 4th Block, Bengaluru', lat: 12.9352, lng: 77.6245, city: 'Bengaluru' },
-            destination: { name: 'ITPL Main Road, Whitefield', lat: 12.9698, lng: 77.75, city: 'Bengaluru' },
-            departure_time: new Date(Date.now() + 3600000 * 2.5).toISOString(),
-            available_capacity: 3,
-            price_per_unit: 160,
-            status: 'active',
-            match_score: 96,
-            provider: {
-              id: 'usr_p1',
-              name: 'Arun Kumar',
-              email: 'arun@example.com',
-              avatar_url: '',
-              rating_avg: 4.95,
-              rating_count: 42,
-              dpdp_consent: true,
-              created_at: '2024-01-01',
-              updated_at: '2024-01-01',
-            },
-            space: {
-              id: 'sp_1',
-              user_id: 'usr_p1',
-              type: 'car',
-              title: 'Hyundai Verna SX (Turbo)',
-              capacity: 4,
-              capacity_unit: 'seats',
-              created_at: '2024-01-01',
-              updated_at: '2024-01-01',
-            },
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          },
-          {
-            id: 'off_2',
-            provider_id: 'usr_p2',
-            space_id: 'sp_2',
-            origin: { name: 'HSR Layout Sector 2, Bengaluru', lat: 12.9121, lng: 77.6446, city: 'Bengaluru' },
-            destination: { name: 'Prestige Tech Cloud, Bengaluru', lat: 12.985, lng: 77.731, city: 'Bengaluru' },
-            departure_time: new Date(Date.now() + 3600000 * 4).toISOString(),
-            available_capacity: 2,
-            price_per_unit: 140,
-            match_score: 89,
-            status: 'active',
-            provider: {
-              id: 'usr_p2',
-              name: 'Deepika S.',
-              email: 'deepika@example.com',
-              avatar_url: '',
-              rating_avg: 4.8,
-              rating_count: 27,
-              dpdp_consent: true,
-              created_at: '2024-02-01',
-              updated_at: '2024-02-01',
-            },
-            space: {
-              id: 'sp_2',
-              user_id: 'usr_p2',
-              type: 'suv',
-              title: 'Kia Seltos GTX',
-              capacity: 4,
-              capacity_unit: 'seats',
-              created_at: '2024-02-01',
-              updated_at: '2024-02-01',
-            },
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          },
-          {
-            id: 'off_3',
-            provider_id: 'usr_p3',
-            space_id: 'sp_3',
-            origin: { name: 'Indiranagar 100ft Road, Bengaluru', lat: 12.9784, lng: 77.6408, city: 'Bengaluru' },
-            destination: { name: 'Kadugodi Metro, Whitefield', lat: 12.998, lng: 77.761, city: 'Bengaluru' },
-            departure_time: new Date(Date.now() + 3600000 * 6).toISOString(),
-            available_capacity: 4,
-            price_per_unit: 190,
-            match_score: 82,
-            status: 'active',
-            provider: {
-              id: 'usr_p3',
-              name: 'Rohit Kulkarni',
-              email: 'rohit@example.com',
-              avatar_url: '',
-              rating_avg: 4.88,
-              rating_count: 19,
-              dpdp_consent: true,
-              created_at: '2024-03-01',
-              updated_at: '2024-03-01',
-            },
-            space: {
-              id: 'sp_3',
-              user_id: 'usr_p3',
-              type: 'car',
-              title: 'Honda City Hybrid',
-              capacity: 4,
-              capacity_unit: 'seats',
-              created_at: '2024-03-01',
-              updated_at: '2024-03-01',
-            },
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          },
-        ]);
+        // No dummy data — only real matching offers from database
+        setOffers([]);
       }
     } catch {
       setOffers([]);
@@ -201,15 +119,12 @@ export default function SearchPage() {
       });
       setBookingOffer(null);
       router.push('/bookings');
-    } catch {
-      // Optimistic booking for demo/offline preview
+    } catch (err: any) {
       showToast({
-        type: 'success',
-        title: 'Booking Confirmed (Demo)',
-        message: 'Request registered. Redirecting to bookings...',
+        type: 'error',
+        title: 'Booking Failed',
+        message: err?.response?.data?.message || 'Unable to complete booking. Please try again.',
       });
-      setBookingOffer(null);
-      router.push('/bookings');
     } finally {
       setIsBooking(false);
     }
@@ -221,7 +136,7 @@ export default function SearchPage() {
       <div className={styles.searchDock}>
         <div className={styles.dockHeader}>
           <h1>Smart Travel Search</h1>
-          <p>Find co-travelers heading your way with AI-scored route overlap &amp; verified driver profiles.</p>
+          <p>Find co-travelers heading your way with verified driver profiles and transparent pricing.</p>
         </div>
 
         <form
@@ -236,10 +151,19 @@ export default function SearchPage() {
               <MapPin size={13} color="#10B981" />
               From / Pickup
             </label>
-            <Input
+            <LocationAutocomplete
               value={originText}
-              onChange={(e) => setOriginText(e.target.value)}
-              placeholder="e.g. Koramangala"
+              onChange={(val) => {
+                setOriginText(val);
+                setOriginPoint({});
+              }}
+              onSelect={(place: PlaceSuggestion) => {
+                setOriginText(place.name);
+                const coords = { lat: place.lat, lng: place.lng };
+                setOriginPoint(coords);
+              }}
+              placeholder="Leaving from..."
+              icon="pin"
             />
           </div>
 
@@ -248,10 +172,19 @@ export default function SearchPage() {
               <Navigation size={13} color="#3B82F6" />
               To / Destination
             </label>
-            <Input
+            <LocationAutocomplete
               value={destText}
-              onChange={(e) => setDestText(e.target.value)}
-              placeholder="e.g. Whitefield"
+              onChange={(val) => {
+                setDestText(val);
+                setDestPoint({});
+              }}
+              onSelect={(place: PlaceSuggestion) => {
+                setDestText(place.name);
+                const coords = { lat: place.lat, lng: place.lng };
+                setDestPoint(coords);
+              }}
+              placeholder="Going to..."
+              icon="navigation"
             />
           </div>
 
@@ -277,7 +210,7 @@ export default function SearchPage() {
             variant="primary"
             size="md"
             leftIcon={<SearchIcon size={16} />}
-            style={{ height: '44px' }}
+            style={{ height: '48px' }}
           >
             Find Rides
           </Button>
@@ -287,22 +220,31 @@ export default function SearchPage() {
       {/* ─── Results Controls ─── */}
       <div className={styles.controlsBar}>
         <span className={styles.resultsCount}>
-          Found <strong>{sortedOffers.length} available rides</strong> matching your corridor
+          {loading ? (
+            'Searching available rides...'
+          ) : (
+            <>
+              Found <strong>{sortedOffers.length} available ride{sortedOffers.length === 1 ? '' : 's'}</strong>
+              {originText && destText ? ` along ${originText} ➔ ${destText}` : ''}
+            </>
+          )}
         </span>
 
-        <div className={styles.sortAndFilter}>
-          <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>Sort By:</span>
-          <select
-            className={styles.sortSelect}
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-          >
-            <option value="match">Smart Match Score</option>
-            <option value="price">Lowest Price</option>
-            <option value="time">Earliest Departure</option>
-            <option value="rating">Highest Rated Provider</option>
-          </select>
-        </div>
+        {sortedOffers.length > 0 && (
+          <div className={styles.sortAndFilter}>
+            <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>Sort By:</span>
+            <select
+              className={styles.sortSelect}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+            >
+              <option value="match">Smart Match Score</option>
+              <option value="price">Lowest Price</option>
+              <option value="time">Earliest Departure</option>
+              <option value="rating">Highest Rated Provider</option>
+            </select>
+          </div>
+        )}
       </div>
 
       {/* ─── Results View ─── */}
@@ -314,18 +256,25 @@ export default function SearchPage() {
         </div>
       ) : sortedOffers.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'rgba(15, 23, 42, 0.5)', borderRadius: '16px', border: '1px dashed rgba(255, 255, 255, 0.1)' }}>
-          <Car size={36} color="#3B82F6" style={{ margin: '0 auto 1rem' }} />
+          <Car size={40} color="#3B82F6" style={{ margin: '0 auto 1rem' }} />
           <h2 style={{ color: '#F8FAFC', fontSize: '1.25rem', marginBottom: '0.5rem' }}>
-            No Matching Offers Found
+            No Matching Rides Found
           </h2>
-          <p style={{ color: '#94A3B8', fontSize: '0.9rem', maxWidth: 450, margin: '0 auto 1.5rem', lineHeight: 1.5 }}>
-            No drivers have published a ride along this corridor yet. Post a seeker request and get notified when someone matches your travel window!
+          <p style={{ color: '#94A3B8', fontSize: '0.9rem', maxWidth: 460, margin: '0 auto 1.5rem', lineHeight: 1.5 }}>
+            No travel offers currently match your selected corridor or criteria. You can post a traveler request and drivers heading your way can accept it!
           </p>
-          <Link href="/requests/new">
-            <Button variant="primary" size="md" leftIcon={<PlusCircle size={16} />}>
-              Post a Seeker Request
-            </Button>
-          </Link>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/requests/new">
+              <Button variant="primary" size="md" leftIcon={<PlusCircle size={16} />}>
+                Post a Traveler Request
+              </Button>
+            </Link>
+            <Link href="/offers/new">
+              <Button variant="secondary" size="md">
+                Offer a Ride on this Route
+              </Button>
+            </Link>
+          </div>
         </div>
       ) : (
         <div className={styles.resultsGrid}>
@@ -368,45 +317,49 @@ export default function SearchPage() {
                   background: 'rgba(15, 23, 42, 0.8)',
                   border: '1px solid rgba(255, 255, 255, 0.15)',
                   borderRadius: '8px',
-                  color: '#fff',
-                  fontSize: '1rem',
-                  outline: 'none',
+                  color: '#F8FAFC',
                 }}
                 value={reservedSeats}
                 onChange={(e) => setReservedSeats(Number(e.target.value))}
               >
-                {Array.from({ length: Math.min(bookingOffer.available_capacity, 4) }).map((_, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    {i + 1} Seat{i > 0 ? 's' : ''} (₹{bookingOffer.price_per_unit * (i + 1)})
+                {Array.from(
+                  { length: Math.min(bookingOffer.available_capacity, 6) },
+                  (_, i) => i + 1
+                ).map((num) => (
+                  <option key={num} value={num}>
+                    {num} Seat{num > 1 ? 's' : ''} (₹{num * bookingOffer.price_per_unit})
                   </option>
                 ))}
               </select>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem 0', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              <span style={{ color: '#94A3B8' }}>Estimated Total:</span>
-              <span style={{ fontSize: '1.25rem', fontWeight: 700, color: '#10B981' }}>
-                ₹{bookingOffer.price_per_unit * reservedSeats}
-              </span>
+              <span>Total Amount:</span>
+              <strong style={{ color: '#10B981', fontSize: '1.1rem' }}>
+                ₹{reservedSeats * bookingOffer.price_per_unit}
+              </strong>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-              <Button variant="secondary" size="md" onClick={() => setBookingOffer(null)}>
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                size="md"
-                isLoading={isBooking}
-                leftIcon={<CheckCircle2 size={16} />}
-                onClick={handleConfirmBooking}
-              >
-                Request Booking
-              </Button>
-            </div>
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={handleConfirmBooking}
+              isLoading={isBooking}
+              style={{ width: '100%' }}
+            >
+              Confirm Seat Request
+            </Button>
           </div>
         )}
       </Modal>
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center', color: '#94A3B8' }}>Loading search...</div>}>
+      <SearchPageContent />
+    </Suspense>
   );
 }
