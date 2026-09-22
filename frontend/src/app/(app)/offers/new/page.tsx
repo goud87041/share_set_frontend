@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
 import styles from './offerForm.module.css';
 
-export default function NewOfferPage() {
+function NewOfferContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preselectedSpaceId = searchParams.get('spaceId');
@@ -418,7 +418,15 @@ export default function NewOfferPage() {
             </Button>
           )}
         </div>
-      </div>
+      </motion.div>
     </div>
+  );
+}
+
+export default function NewOfferPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center', color: '#94A3B8' }}>Loading...</div>}>
+      <NewOfferContent />
+    </Suspense>
   );
 }

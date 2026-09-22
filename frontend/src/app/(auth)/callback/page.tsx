@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuthStore } from '@/stores/authStore';
 import { getProfile } from '@/lib/api/users.api';
@@ -20,7 +20,7 @@ import { setTokens } from '@/lib/api/client';
  *   4. Hydrates the auth store
  *   5. Redirects to the dashboard
  */
-export default function AuthCallbackPage() {
+function AuthCallbackContent() {
   const router = useRouter();
   const params = useSearchParams();
   const { login } = useAuthStore();
@@ -88,5 +88,13 @@ export default function AuthCallbackPage() {
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       <p style={{ fontSize: 16, color: '#a0aec0' }}>Signing you in…</p>
     </div>
+  );
+}
+
+export default function AuthCallbackPage() {
+  return (
+    <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: '#94A3B8' }}>Authenticating...</div>}>
+      <AuthCallbackContent />
+    </Suspense>
   );
 }
