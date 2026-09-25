@@ -4,15 +4,12 @@ import type { NextRequest } from 'next/server';
 /**
  * Next.js Middleware for route protection.
  *
- * Note: Since we store tokens in localStorage (client-side),
- * this middleware uses a lightweight cookie-based flag that
- * gets set on login and cleared on logout. For a more robust
- * solution, consider HttpOnly cookies for token storage.
+ * Uses a lightweight `auth_session` cookie as an auth indicator
+ * (tokens themselves live in localStorage, inaccessible to middleware).
  *
- * Current strategy:
- * - Check for `auth_session` cookie as auth indicator
- * - Redirect unauthenticated users to /login for protected routes
- * - Redirect authenticated users away from /login to /dashboard
+ * The AppLayout additionally verifies the token with the backend on mount
+ * and redirects to /login if the session is actually invalid, preventing
+ * stale-cookie access to protected pages.
  */
 
 const PUBLIC_ROUTES = ['/login', '/verify', '/privacy', '/terms', '/callback', '/auth/callback'];
@@ -34,16 +31,20 @@ export function middleware(request: NextRequest) {
   const hasAuthCookie = request.cookies.has(AUTH_COOKIE);
   const isPublicRoute = PUBLIC_ROUTES.some((route) => pathname.startsWith(route));
 
-  // Authenticated user hitting auth pages → redirect to dashboard
+  // Authenticated user hitting auth pages ? redirect to dashboard
   if (hasAuthCookie && (pathname === '/login' || pathname === '/verify')) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
-  // Unauthenticated user hitting protected routes → redirect to login
+  // Unauthenticated user hitting protected routes ? redirect to login
+  // The AppLayout will do a real backend token verification as the second gate
   if (!hasAuthCookie && !isPublicRoute && pathname !== '/') {
     const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('redirect', pathname);
-    return NextResponse.redirect(loginUrl);
+    const response = NextResponse.redirect(loginUrl);
+    // Clear any stale auth cookie to ensure clean state
+    response.cookies.delete(AUTH_COOKIE);
+    return response;
   }
 
   return NextResponse.next();
@@ -51,13 +52,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - public folder assets
-     */
     '/((?!_next/static|_next/image|favicon.ico|.*\\..*$).*)',
   ],
 };
