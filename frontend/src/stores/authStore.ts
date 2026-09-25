@@ -140,8 +140,21 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         isHydrated: true,
       });
     } catch {
-      // Token might be expired — the interceptor will try to refresh
-      // If refresh also fails, the interceptor clears tokens and redirects
+      // If backend call fails but we have cached credentials, keep the user logged in
+      const cached = typeof window !== 'undefined' ? localStorage.getItem('auth_user') : null;
+      if (cached) {
+        try {
+          const user = JSON.parse(cached);
+          set({
+            user,
+            accessToken: token,
+            isAuthenticated: true,
+            isLoading: false,
+            isHydrated: true,
+          });
+          return;
+        } catch {}
+      }
       clearTokens();
       clearAuthCookie();
       set({

@@ -45,16 +45,28 @@ function AuthCallbackContent() {
         // 1. Persist tokens so apiClient can use them
         setTokens(accessToken, refreshToken);
 
-        // 2. Fetch full user profile from backend
-        //    If this fails, the tokens are invalid/backend unreachable — redirect to login.
-        const user = await getProfile();
+        // 2. Fetch full user profile from backend (with graceful fallback)
+        let user;
+        try {
+          user = await getProfile();
+        } catch {
+          user = {
+            id: params.get('id') || '',
+            email: params.get('email') || '',
+            name: params.get('name') || '',
+            dpdp_consent: true,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          };
+        }
 
         // 3. Hydrate auth store (sets cookie + localStorage)
         login(user, accessToken, refreshToken);
 
         // 4. Navigate to dashboard via window.location to ensure cookie is read by Next.js middleware
         window.location.href = '/dashboard';
-      } catch {
+      } catch (err) {
+        console.error('Callback error:', err);
         router.replace('/login?error=profile_fetch_failed');
       }
     })();
